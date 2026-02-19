@@ -1,0 +1,15 @@
+NOTICE
+
+This repository contains a modified, source-only distribution of the KnightLauncher codebase.
+
+Upstream project:
+- Name: KnightLauncher
+- URL: https://github.com/lucasluqui/KnightLauncher
+- Declared license: GPL-3.0
+
+Changes in this distribution:
+- Project contents reduced to source/resources only
+- Build-capable/project infrastructure removed
+- Non-HellLauncher project folders excluded
+
+No warranty is provided.
