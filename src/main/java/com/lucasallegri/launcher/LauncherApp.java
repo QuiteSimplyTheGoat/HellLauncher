@@ -350,35 +350,41 @@ public class LauncherApp {
       getProjectXVersion();
 
       int steamPlayers = SteamUtil.getCurrentPlayers("99900");
-      if (steamPlayers == 0) {
-        LauncherGUI.playerCountLabel.setText(Locale.getValue("error.get_player_count"));
-      } else {
-        int approximateTotalPlayers = Math.round(steamPlayers * 1.6f);
-        LauncherGUI.playerCountLabel.setText(Locale.getValue("m.player_count", new String[]{
-            String.valueOf(approximateTotalPlayers), String.valueOf(steamPlayers)
-        }));
+      if (LauncherGUI.playerCountLabel != null) {
+        if (steamPlayers == 0) {
+          LauncherGUI.playerCountLabel.setText(Locale.getValue("error.get_player_count"));
+        } else {
+          int approximateTotalPlayers = Math.round(steamPlayers * 1.6f);
+          LauncherGUI.playerCountLabel.setText(Locale.getValue("m.player_count", new String[]{
+              String.valueOf(approximateTotalPlayers), String.valueOf(steamPlayers)
+          }));
+        }
       }
 
       String tweets;
       tweets = INetUtil.getWebpageContent(LauncherGlobals.CDN_URL_V1 + "tweets.html");
-      if (tweets == null) {
-        LauncherGUI.tweetsContainer.setText(Locale.getValue("error.tweets_retrieve"));
-      } else {
-        String styledTweets = tweets.replaceFirst("FONT_FAMILY", LauncherGUI.tweetsContainer.getFont().getFamily())
-            .replaceFirst("COLOR", Settings.launcherStyle.equals("dark") ? "#ffffff" : "#000000");
-        LauncherGUI.tweetsContainer.setContentType("text/html");
-        LauncherGUI.tweetsContainer.setText(styledTweets);
+      if (LauncherGUI.tweetsContainer != null) {
+        if (tweets == null) {
+          LauncherGUI.tweetsContainer.setText(Locale.getValue("error.tweets_retrieve"));
+        } else {
+          String styledTweets = tweets.replaceFirst("FONT_FAMILY", LauncherGUI.tweetsContainer.getFont().getFamily())
+              .replaceFirst("COLOR", Settings.launcherStyle.equals("dark") ? "#ffffff" : "#000000");
+          LauncherGUI.tweetsContainer.setContentType("text/html");
+          LauncherGUI.tweetsContainer.setText(styledTweets);
+        }
       }
 
       Image eventImage;
       String eventImageLang = Settings.lang.startsWith("es") ? "es" : "en";
       eventImage = ImageUtil.getImageFromURL(LauncherGlobals.CDN_URL_V1 + "event_" + eventImageLang + ".png", 525, 305);
-      if (eventImage == null) {
-        LauncherGUI.imageContainer.setText(Locale.getValue("error.event_image_missing"));
-      } else {
-        eventImage = ImageUtil.addRoundedCorners(eventImage, 25);
-        LauncherGUI.imageContainer.setText("");
-        LauncherGUI.imageContainer.setIcon(new ImageIcon(eventImage));
+      if (LauncherGUI.imageContainer != null) {
+        if (eventImage == null) {
+          LauncherGUI.imageContainer.setText(Locale.getValue("error.event_image_missing"));
+        } else {
+          eventImage = ImageUtil.addRoundedCorners(eventImage, 25);
+          LauncherGUI.imageContainer.setText("");
+          LauncherGUI.imageContainer.setIcon(new ImageIcon(eventImage));
+        }
       }
     });
     onlineAssetsThread.start();

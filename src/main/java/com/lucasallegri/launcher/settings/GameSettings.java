@@ -5,6 +5,7 @@ import com.lucasallegri.launcher.Locale;
 import com.lucasallegri.launcher.ProgressBar;
 import com.lucasallegri.util.FileUtil;
 import com.lucasallegri.util.ProcessUtil;
+import com.lucasallegri.util.SystemUtil;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -72,7 +73,9 @@ public class GameSettings {
         writer.println("--add-opens=java.desktop/javax.swing.text.html=ALL-UNNAMED");
         writer.println("--add-opens=java.desktop/javax.swing.plaf.basic=ALL-UNNAMED");
         writer.println("--add-opens=java.desktop/sun.java2d=ALL-UNNAMED");
-        writer.println("--add-opens=java.desktop/sun.awt.windows=ALL-UNNAMED");
+        if (SystemUtil.isWindows()) {
+          writer.println("--add-opens=java.desktop/sun.awt.windows=ALL-UNNAMED");
+        }
         writer.println("--add-opens=java.desktop/sun.font=ALL-UNNAMED");
         writer.println("--add-opens=java.base/sun.net.www.protocol.file=ALL-UNNAMED");
         writer.println("--add-opens=java.base/sun.net.www.protocol.ftp=ALL-UNNAMED");
@@ -103,13 +106,8 @@ public class GameSettings {
 
       if (Settings.gameUndecoratedWindow) writer.println("-Dorg.lwjgl.opengl.Window.undecorated=true");
 
-      if (Settings.gameGarbageCollector.equals("G1") || Settings.gameGarbageCollector.equals("ZGC")) {
-        writer.println("-Xms" + Settings.gameMemory + "M");
-        writer.println("-Xmx" + Settings.gameMemory + "M");
-      } else {
-        writer.println("-Xms512M");
-        writer.println("-Xmx" + Settings.gameMemory + "M");
-      }
+      writer.println("-Xms" + Settings.gameMemory + "M");
+      writer.println("-Xmx" + Settings.gameMemory + "M");
 
       writer.println(Settings.gameAdditionalArgs);
       writer.close();
